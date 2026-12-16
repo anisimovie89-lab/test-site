@@ -480,13 +480,15 @@ a.m-photo:hover .photo{transform:translateY(-8px)}
 .c-phone:hover{color:var(--amber)}
 .c-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .map-card{
-  position:relative;border:1px solid var(--line);overflow:hidden;
+  display:block;position:relative;border:1px solid var(--line);overflow:hidden;
   aspect-ratio:4/3.4;background:#0f1512;
 }
-.map-card iframe{
-  width:100%;height:100%;border:0;display:block;
+.map-card img{
+  width:100%;height:100%;object-fit:cover;display:block;
   filter:grayscale(.25) contrast(1.02);
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .4s;
 }
+.map-card:hover img{transform:scale(1.04);filter:grayscale(0) contrast(1.03)}
 .map-card .map-btn{
   position:absolute;right:14px;bottom:14px;
   font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
@@ -925,10 +927,10 @@ footer{
           <a class="btn ghost" href="tel:+79937539393">Позвонить</a>
         </div>
       </div>
-      <div class="map-card reveal d1">
-        <iframe src="https://yandex.ru/map-widget/v1/?ll=46.628016%2C61.250508&z=17&pt=46.628016%2C61.250508%2Cpm2gnm" loading="lazy" title="Dallas Barbershop на карте — Котлас, ул. Ленина, 16" allowfullscreen></iframe>
-        <a class="map-btn" href="https://yandex.ru/maps/org/dallas_barbershop/202580495840/?ll=46.628016%2C61.250508&z=17" target="_blank" rel="noopener">Маршрут →</a>
-      </div>
+      <a class="map-card reveal d1" href="https://yandex.ru/maps/org/dallas_barbershop/202580495840/?ll=46.628016%2C61.250508&z=17" target="_blank" rel="noopener" aria-label="Построить маршрут до Dallas Barbershop на Яндекс Картах">
+        <img src="assets/map.png" alt="Dallas Barbershop на карте — Котлас, ул. Ленина, 16" loading="lazy">
+        <span class="map-btn">Маршрут →</span>
+      </a>
     </div>
   </div>
 </section>
