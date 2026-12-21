@@ -10,6 +10,75 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="canonical" href="https://dallas-kotlas.ru/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DALLAS BARBERSHOP">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://dallas-kotlas.ru/">
+<meta property="og:title" content="DALLAS BARBERSHOP - барбершоп в Котласе">
+<meta property="og:description" content="Стрижки, оформление бороды, тонирование. Рейтинг 5,0 на Dikidi. Онлайн-запись за минуту. Котлас, ул. Ленина, 16. Ежедневно 10:00-20:00.">
+<meta property="og:image" content="https://dallas-kotlas.ru/assets/logo.jpg">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DALLAS BARBERSHOP - барбершоп в Котласе">
+<meta name="twitter:description" content="Стрижки, оформление бороды, тонирование. Онлайн-запись. Котлас, ул. Ленина, 16.">
+<meta name="twitter:image" content="https://dallas-kotlas.ru/assets/logo.jpg">
+<meta name="theme-color" content="#073A22">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BarberShop",
+  "name": "DALLAS BARBERSHOP",
+  "description": "Барбершоп в Котласе: мужские и детские стрижки, оформление бороды и усов, тонирование, укладка. Онлайн-запись.",
+  "url": "https://dallas-kotlas.ru/",
+  "image": "https://dallas-kotlas.ru/assets/logo.jpg",
+  "logo": "https://dallas-kotlas.ru/assets/logo.jpg",
+  "telephone": "+79937539393",
+  "priceRange": "₽",
+  "currenciesAccepted": "RUB",
+  "paymentAccepted": "Cash, Credit Card",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "RU",
+    "addressRegion": "Архангельская область",
+    "addressLocality": "Котлас",
+    "streetAddress": "ул. Ленина, 16"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 61.250508,
+    "longitude": 46.628016
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "10:00",
+    "closes": "20:00"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.6",
+    "ratingCount": "18"
+  },
+  "sameAs": [
+    "https://vk.com/dallas_barbershop",
+    "https://dikidi.net/1832349",
+    "https://yandex.ru/maps/org/dallas_barbershop/202580495840/"
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter: ЗАМЕНИТЬ 00000000 на номер счётчика из metrika.yandex.ru -->
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){
+  m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();
+  for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+ym(00000000,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/00000000" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -99,6 +168,8 @@ header.scrolled{
   .m-nav{
     display:flex;gap:6px;overflow-x:auto;padding:0 4vw 12px;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,#000 88%,transparent);
   }
   .m-nav::-webkit-scrollbar{display:none}
   .m-nav a{
@@ -169,6 +240,11 @@ h1{
 }
 h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--cream)}
 h1 em{font-style:normal;color:var(--amber)}
+h1 .h1-geo{
+  display:block;margin-bottom:22px;
+  font-family:var(--mono);font-weight:500;font-size:clamp(11px,1vw,13px);
+  letter-spacing:.34em;text-transform:uppercase;color:var(--cream);opacity:.75;
+}
 .hero-sub{
   margin-top:28px;max-width:520px;font-size:17px;line-height:1.65;color:rgba(243,237,222,.78);
 }
@@ -215,12 +291,16 @@ h1 em{font-style:normal;color:var(--amber)}
 }
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media(max-width:900px){
-  .hero-grid{grid-template-columns:1fr;gap:60px}
-  .badge-wrap{order:-1;padding-bottom:46px}
-  .badge{width:min(280px,64vw)}
-  .badge .est{bottom:auto;top:100%;margin-top:14px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .badge-wrap{order:-1;padding-bottom:40px}
+  .badge{width:min(210px,54vw)}
+  .badge .est{bottom:auto;top:100%;margin-top:12px}
   .pole{display:none}
-  .hero{padding-top:185px}
+  .hero{padding-top:150px;min-height:auto;padding-bottom:70px}
+  .hero-sub{font-size:15.5px;margin-top:22px}
+  .hero-cta{margin-top:26px}
+  .hero-meta{gap:10px;margin-top:28px}
+  .chip{font-size:11px;padding:8px 12px}
   .scroll-hint{display:none}
 }
 
@@ -401,7 +481,7 @@ a.m-photo:hover .photo{transform:translateY(-8px)}
   display:flex;align-items:baseline;gap:12px;padding:15px 4px;
   border-bottom:1px dashed rgba(13,15,13,.25);
   transition:background .25s,padding-left .25s;
-  position:relative;
+  position:relative;cursor:pointer;
 }
 .p-row:last-child{border-bottom:none}
 .p-row:hover{background:rgba(13,93,54,.07);padding-left:12px}
@@ -420,8 +500,12 @@ a.m-photo:hover .photo{transform:translateY(-8px)}
 .p-book:hover{background:var(--green);color:var(--cream)}
 @media(hover:none){.p-book{opacity:1;transform:none}}
 @media(max-width:640px){
-  .p-time{display:none}
   .p-book{display:none}
+  .p-row{padding-right:36px}
+  .p-row::after{
+    content:"→";position:absolute;right:8px;top:15px;
+    font-family:var(--mono);font-size:15px;color:var(--amber-deep);
+  }
 }
 .price-foot{
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
@@ -433,7 +517,14 @@ a.m-photo:hover .photo{transform:translateY(-8px)}
 
 /* ---------- ОТЗЫВЫ ---------- */
 .reviews{background:var(--ink)}
-.rev-summary{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.rev-summary{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:22px}
+.rev-links{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:44px}
+.rev-links a{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--amber);border-bottom:1px solid rgba(217,164,65,.4);padding-bottom:3px;
+  transition:color .25s,border-color .25s;
+}
+.rev-links a:hover{color:var(--cream);border-color:var(--cream)}
 .rev-score{display:flex;align-items:center;gap:18px}
 .rev-score .num{font-family:var(--disp);font-size:64px;line-height:1}
 .rev-score .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,237,222,.6)}
@@ -546,7 +637,7 @@ footer{
 <header id="header">
   <div class="wrap nav">
     <a class="brand" href="#top">
-      <img src="assets/logo.jpg" alt="Логотип Dallas Barbershop">
+      <img src="assets/logo.webp" alt="Логотип Dallas Barbershop">
       <span>
         <span class="b-name">DALLAS</span>
         <span class="b-sub" style="display:block">Barbershop · Котлас</span>
@@ -579,6 +670,7 @@ footer{
     <div>
       <span class="kicker">Территория мужского стиля</span>
       <h1>
+        <span class="h1-geo">Барбершоп в Котласе</span>
         <span class="stroke">DALLAS</span><br>
         BARBER<em>SHOP</em>
       </h1>
@@ -611,7 +703,7 @@ footer{
             <textPath href="#circ">DALLAS BARBERSHOP • KOTLAS • MEN'S STYLE • DALLAS BARBERSHOP • KOTLAS •</textPath>
           </text>
         </svg>
-        <div class="logo"><img src="assets/logo.jpg" alt="Dallas Barbershop — эмблема"></div>
+        <div class="logo"><img src="assets/logo.webp" alt="Dallas Barbershop — эмблема"></div>
         <span class="est">УЛ. ЛЕНИНА, 16</span>
       </div>
     </div>
@@ -680,21 +772,21 @@ footer{
     </div>
     <div class="masters-grid">
       <div class="master reveal">
-        <a class="m-photo" href="https://dikidi.net/ru/record/1832349?st_m=1&sm_m=3936625" target="_blank" rel="noopener" aria-label="Записаться к Арману"><div class="photo"><img src="assets/master-arman.jpg" alt="Барбер Арман"></div></a>
+        <a class="m-photo" href="https://dikidi.net/ru/record/1832349?st_m=1&sm_m=3936625" target="_blank" rel="noopener" aria-label="Записаться к Арману"><div class="photo"><img src="assets/master-arman.webp" alt="Барбер Арман"></div></a>
         <div class="stars-mini">★ 5,0 · 30 оценок</div>
         <h3>Арман</h3>
         <div class="role">Барбер</div>
         <a class="m-cta" href="https://dikidi.net/ru/record/1832349?st_m=1&sm_m=3936625" target="_blank" rel="noopener">Записаться к Арману →</a>
       </div>
       <div class="master reveal d1">
-        <a class="m-photo" href="https://dikidi.net/ru/record/1832349?st_m=1&sm_m=3936906" target="_blank" rel="noopener" aria-label="Записаться к Жаку"><div class="photo"><img src="assets/master-zhak.jpg" alt="Барбер Жак"></div></a>
+        <a class="m-photo" href="https://dikidi.net/ru/record/1832349?st_m=1&sm_m=3936906" target="_blank" rel="noopener" aria-label="Записаться к Жаку"><div class="photo"><img src="assets/master-zhak.webp" alt="Барбер Жак"></div></a>
         <div class="stars-mini">★ 5,0 · 34 оценки</div>
         <h3>Жак</h3>
         <div class="role">Барбер</div>
         <a class="m-cta" href="https://dikidi.net/ru/record/1832349?st_m=1&sm_m=3936906" target="_blank" rel="noopener">Записаться к Жаку →</a>
       </div>
       <div class="master reveal d2">
-        <a class="m-photo" href="https://dikidi.net/ru/record/1832349?st_m=1&sm_m=4581914" target="_blank" rel="noopener" aria-label="Записаться к Павлу"><div class="photo"><img src="assets/master-pavel.jpg" alt="Барбер Павел"></div></a>
+        <a class="m-photo" href="https://dikidi.net/ru/record/1832349?st_m=1&sm_m=4581914" target="_blank" rel="noopener" aria-label="Записаться к Павлу"><div class="photo"><img src="assets/master-pavel.webp" alt="Барбер Павел"></div></a>
         <div class="stars-mini" style="color:rgba(243,237,222,.55)">Новый мастер</div>
         <h3>Павел</h3>
         <div class="role">Барбер</div>
@@ -715,15 +807,15 @@ footer{
       <p class="sec-note">Стрижки и оформление бород, которые уходят из нашего кресла каждый день.</p>
     </div>
     <div class="g-grid reveal">
-      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483031" target="_blank" rel="noopener" aria-label="Записаться на мужскую стрижку"><img src="assets/gallery/g1.jpg" alt="Мужская стрижка" loading="lazy"><figcaption class="g-cap"><span>Стрижка мужская</span><b>01</b><span class="g-book">Записаться →</span></figcaption></a></figure>
-      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?p=3.pi-po-ss-si&o=2&s=22227323" target="_blank" rel="noopener" aria-label="Записаться на стрижку и оформление бороды"><img src="assets/gallery/g2.jpg" alt="Стрижка и оформление бороды" loading="lazy"><figcaption class="g-cap"><span>Стрижка + борода</span><b>02</b><span class="g-book">Записаться →</span></figcaption></a></figure>
-      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483055" target="_blank" rel="noopener" aria-label="Записаться на оформление бороды и усов"><img src="assets/gallery/g3.jpg" alt="Оформление бороды и усов" loading="lazy"><figcaption class="g-cap"><span>Борода и усы</span><b>03</b><span class="g-book">Записаться →</span></figcaption></a></figure>
-      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483095" target="_blank" rel="noopener" aria-label="Записаться на укладку"><img src="assets/gallery/g4.jpg" alt="Укладка" loading="lazy"><figcaption class="g-cap"><span>Укладка</span><b>04</b><span class="g-book">Записаться →</span></figcaption></a></figure>
-      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=20245226" target="_blank" rel="noopener" aria-label="Записаться на тонирование головы"><img src="assets/gallery/g5.jpg" alt="Тонирование головы" loading="lazy"><figcaption class="g-cap"><span>Тонирование головы</span><b>05</b><span class="g-book">Записаться →</span></figcaption></a></figure>
-      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483090" target="_blank" rel="noopener" aria-label="Записаться на тонирование бороды"><img src="assets/gallery/g6.jpg" alt="Тонирование бороды" loading="lazy"><figcaption class="g-cap"><span>Тонирование бороды</span><b>06</b><span class="g-book">Записаться →</span></figcaption></a></figure>
-      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483037" target="_blank" rel="noopener" aria-label="Записаться на стрижку для школьников"><img src="assets/gallery/g7.jpg" alt="Стрижка для школьников" loading="lazy"><figcaption class="g-cap"><span>Школьникам</span><b>07</b><span class="g-book">Записаться →</span></figcaption></a></figure>
-      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483043" target="_blank" rel="noopener" aria-label="Записаться на детскую стрижку"><img src="assets/gallery/g8.jpg" alt="Детская стрижка" loading="lazy"><figcaption class="g-cap"><span>Детская стрижка</span><b>08</b><span class="g-book">Записаться →</span></figcaption></a></figure>
-      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483073" target="_blank" rel="noopener" aria-label="Записаться на стрижку машинкой"><img src="assets/gallery/g9.jpg" alt="Стрижка машинкой" loading="lazy"><figcaption class="g-cap"><span>Стрижка машинкой</span><b>09</b><span class="g-book">Записаться →</span></figcaption></a></figure>
+      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483031" target="_blank" rel="noopener" aria-label="Записаться на мужскую стрижку"><img src="assets/gallery/g1.webp" alt="Мужская стрижка" loading="lazy"><figcaption class="g-cap"><span>Стрижка мужская</span><b>01</b><span class="g-book">Записаться →</span></figcaption></a></figure>
+      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?p=3.pi-po-ss-si&o=2&s=22227323" target="_blank" rel="noopener" aria-label="Записаться на стрижку и оформление бороды"><img src="assets/gallery/g2.webp" alt="Стрижка и оформление бороды" loading="lazy"><figcaption class="g-cap"><span>Стрижка + борода</span><b>02</b><span class="g-book">Записаться →</span></figcaption></a></figure>
+      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483055" target="_blank" rel="noopener" aria-label="Записаться на оформление бороды и усов"><img src="assets/gallery/g3.webp" alt="Оформление бороды и усов" loading="lazy"><figcaption class="g-cap"><span>Борода и усы</span><b>03</b><span class="g-book">Записаться →</span></figcaption></a></figure>
+      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483095" target="_blank" rel="noopener" aria-label="Записаться на укладку"><img src="assets/gallery/g4.webp" alt="Укладка" loading="lazy"><figcaption class="g-cap"><span>Укладка</span><b>04</b><span class="g-book">Записаться →</span></figcaption></a></figure>
+      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=20245226" target="_blank" rel="noopener" aria-label="Записаться на тонирование головы"><img src="assets/gallery/g5.webp" alt="Тонирование головы" loading="lazy"><figcaption class="g-cap"><span>Тонирование головы</span><b>05</b><span class="g-book">Записаться →</span></figcaption></a></figure>
+      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483090" target="_blank" rel="noopener" aria-label="Записаться на тонирование бороды"><img src="assets/gallery/g6.webp" alt="Тонирование бороды" loading="lazy"><figcaption class="g-cap"><span>Тонирование бороды</span><b>06</b><span class="g-book">Записаться →</span></figcaption></a></figure>
+      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483037" target="_blank" rel="noopener" aria-label="Записаться на стрижку для школьников"><img src="assets/gallery/g7.webp" alt="Стрижка для школьников" loading="lazy"><figcaption class="g-cap"><span>Школьникам</span><b>07</b><span class="g-book">Записаться →</span></figcaption></a></figure>
+      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483043" target="_blank" rel="noopener" aria-label="Записаться на детскую стрижку"><img src="assets/gallery/g8.webp" alt="Детская стрижка" loading="lazy"><figcaption class="g-cap"><span>Детская стрижка</span><b>08</b><span class="g-book">Записаться →</span></figcaption></a></figure>
+      <figure class="g-item"><a class="g-link" href="https://dikidi.net/ru/record/1832349?st_m=2&ss_s=19483073" target="_blank" rel="noopener" aria-label="Записаться на стрижку машинкой"><img src="assets/gallery/g9.webp" alt="Стрижка машинкой" loading="lazy"><figcaption class="g-cap"><span>Стрижка машинкой</span><b>09</b><span class="g-book">Записаться →</span></figcaption></a></figure>
     </div>
   </div>
 </section>
@@ -736,12 +828,12 @@ footer{
         <div class="sec-num">04 — Прайс</div>
         <h2>Цены на <em>услуги</em></h2>
       </div>
-      <p class="sec-note">Наведите на строку, чтобы записаться на конкретную услугу. Итоговая цена зависит от мастера и длины волос.</p>
+      <p class="sec-note">Нажмите на строку, чтобы записаться на конкретную услугу. Итоговая цена зависит от мастера и длины волос.</p>
     </div>
     <div class="price-board reveal">
       <div class="price-head">
         <span class="ph-title">Прайс-лист</span>
-        <span class="ph-cur">Все цены в рублях · РКО</span>
+        <span class="ph-cur">Все цены в рублях</span>
       </div>
 
       <div class="p-group">Стрижки</div>
@@ -848,6 +940,10 @@ footer{
         <span class="lbl"><b>Dikidi</b>70 оценок</span>
       </div>
     </div>
+    <div class="rev-links reveal">
+      <a href="https://yandex.ru/maps/org/dallas_barbershop/202580495840/" target="_blank" rel="noopener">Все отзывы на Яндекс Картах →</a>
+      <a href="https://dikidi.net/1832349" target="_blank" rel="noopener">Все отзывы в Dikidi →</a>
+    </div>
     <div class="rev-grid">
       <div class="rev reveal">
         <span class="src">Яндекс Карты</span>
@@ -938,7 +1034,7 @@ footer{
 <!-- ======================= ФУТЕР ======================= -->
 <footer>
   <div class="wrap f-grid">
-    <span class="f-logo"><img src="assets/logo.jpg" alt="Dallas Barbershop">DALLAS BARBERSHOP</span>
+    <span class="f-logo"><img src="assets/logo.webp" alt="Dallas Barbershop">DALLAS BARBERSHOP</span>
     <div class="f-soc">
       <a href="https://vk.com/dallas_barbershop" target="_blank" rel="noopener">ВКонтакте</a>
       <a href="https://wa.me/79937539393" target="_blank" rel="noopener">WhatsApp</a>
@@ -980,6 +1076,16 @@ const io = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// запись по клику на строку прайса (важно для мобильных, где кнопка скрыта)
+document.querySelectorAll('.p-row').forEach(row => {
+  const link = row.querySelector('.p-book');
+  if (!link) return;
+  row.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    window.open(link.href, '_blank', 'noopener');
+  });
+});
 </script>
 </body>
 </html>
