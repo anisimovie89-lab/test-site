@@ -163,22 +163,38 @@ header.scrolled{
 .btn:hover .arr{transform:translateX(5px)}
 @media(max-width:900px){.menu{display:none}}
 
-/* мобильная полоса навигации */
+/* мобильная навигация (бургер) */
+.burger{display:none}
 .m-nav{display:none}
 @media(max-width:900px){
+  .burger{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    width:46px;height:46px;flex:0 0 auto;
+    background:transparent;border:1px solid var(--line);cursor:pointer;padding:0;
+  }
+  .burger span{display:block;width:20px;height:2px;background:var(--cream);transition:transform .3s,opacity .3s}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav{position:relative;z-index:2}
   .m-nav{
-    display:flex;gap:6px;overflow-x:auto;padding:0 4vw 12px;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);
-    mask-image:linear-gradient(90deg,#000 88%,transparent);
+    position:fixed;top:0;left:0;right:0;z-index:1;
+    display:flex;flex-direction:column;padding:96px 6vw 26px;
+    background:rgba(5,38,23,.98);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    transform:translateY(-102%);transition:transform .35s ease;
   }
-  .m-nav::-webkit-scrollbar{display:none}
+  .m-nav.open{transform:none}
   .m-nav a{
-    flex:0 0 auto;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-    border:1px solid var(--line);padding:9px 14px;color:var(--cream);opacity:.85;white-space:nowrap;
-    transition:background .2s,color .2s,border-color .2s;
+    font-family:var(--mono);font-size:14px;letter-spacing:.18em;text-transform:uppercase;
+    padding:16px 4px;color:var(--cream);opacity:.9;border-top:1px solid var(--line);
+    transition:color .2s;
   }
-  .m-nav a:active{background:var(--amber);border-color:var(--amber);color:var(--ink);opacity:1}
+  .m-nav a:first-child{border-top:none}
+  .m-nav a:active{color:var(--amber)}
+}
+@media(max-width:480px){
+  .nav > .btn{display:none}
 }
 
 /* оффер в hero */
@@ -502,9 +518,17 @@ a.m-photo:hover .photo{transform:translateY(-8px)}
 @media(hover:none){.p-book{opacity:1;transform:none}}
 @media(max-width:640px){
   .p-book{display:none}
-  .p-row{padding-right:36px}
+  .p-dots{display:none}
+  .p-row{
+    display:grid;grid-template-columns:1fr auto;
+    grid-template-areas:"name name" "time price";
+    align-items:end;gap:10px 16px;padding:16px 40px 16px 4px;
+  }
+  .p-name{grid-area:name;font-size:16px}
+  .p-time{grid-area:time;padding-bottom:5px}
+  .p-price{grid-area:price;justify-self:end}
   .p-row::after{
-    content:"→";position:absolute;right:8px;top:15px;
+    content:"→";position:absolute;right:10px;top:50%;transform:translateY(-50%);
     font-family:var(--mono);font-size:15px;color:var(--amber-deep);
   }
 }
@@ -618,6 +642,7 @@ footer{
 @media(max-width:900px){
   .mob-cta{display:block}
   body{padding-bottom:88px}
+  body.menu-open .mob-cta{display:none}
 }
 
 /* появление при скролле */
@@ -654,8 +679,9 @@ footer{
       </ul>
     </nav>
     <a class="btn" href="https://dikidi.net/ru/record/1832349" target="_blank" rel="noopener">Записаться <span class="arr">→</span></a>
+    <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
-  <nav class="m-nav" aria-label="Разделы сайта">
+  <nav class="m-nav" id="mnav" aria-label="Разделы сайта">
     <a href="#masters">Мастера</a>
     <a href="#works">Работы</a>
     <a href="#prices">Цены</a>
@@ -1087,6 +1113,24 @@ document.querySelectorAll('.p-row').forEach(row => {
     window.open(link.href, '_blank', 'noopener');
   });
 });
+
+// бургер-меню
+const burger = document.querySelector('.burger');
+const mnav = document.getElementById('mnav');
+if (burger && mnav) {
+  burger.addEventListener('click', () => {
+    const open = mnav.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('menu-open', open);
+  });
+  mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mnav.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+  }));
+}
 </script>
 </body>
 </html>
